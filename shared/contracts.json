@@ -1,0 +1,240 @@
+{
+  "version": "2026.12.22",
+  "compiled_latency_target_ms": 2.0,
+  "baseline_pdf_rag_latency_ms": 23000,
+  "plans": {
+    "elevate_home_plus": {
+      "plan_id": "elevate_home_plus",
+      "tenant": "elevate",
+      "tenant_name": "Elevate Homescriptions",
+      "erp_target": "Elevate Claims Admin",
+      "kind": "home_warranty",
+      "service_fee": 85,
+      "recall_window_days": 30,
+      "waiting_period_days": 30,
+      "waiting_period_miles": 0,
+      "waiting_period_clause": "Elevate §2.1: 30-day initial waiting period from contract effective date.",
+      "exclusions_clause": "Elevate §5.3: Only failures from normal wear and tear are covered; pre-existing conditions, improper maintenance, accidental damage, and commercial use are excluded.",
+      "default_benefit_max": 4000,
+      "aggregate_cap": 25000,
+      "auto_approve_limit": 750,
+      "max_labor_rate": 115,
+      "preferred_supplier_sourcing": true,
+      "sourcing_threshold": 250,
+      "oem_parts_included": false,
+      "teardown_threshold": 0,
+      "components": {
+        "dishwasher": {
+          "covered": true,
+          "benefit_max": 4000,
+          "max_labor_hours": 3.5,
+          "max_parts_cost": 450,
+          "clause": "Elevate Kitchen §3.4: Dishwasher mechanical & electrical parts up to $4,000 benefit max; 30-day recall with no second service fee."
+        },
+        "pool_spa_pump_seals": {
+          "covered": true,
+          "benefit_max": 2500,
+          "max_labor_hours": 4.0,
+          "max_parts_cost": 350,
+          "clause": "Elevate Pool/Spa §4.2: Pool & built-in spa pump, seals, motor, and above-ground plumbing covered under normal wear and tear."
+        },
+        "central_ac_condenser": {
+          "covered": true,
+          "benefit_max": 5000,
+          "max_labor_hours": 6.0,
+          "max_parts_cost": 1800,
+          "clause": "Elevate HVAC §3.1: Central Air Conditioning condensing unit, coil, compressor, fan motor, capacitors, and required line reconnection covered."
+        },
+        "central_ac_minisplit": {
+          "covered": true,
+          "max_tons": 5,
+          "benefit_max": 5000,
+          "max_labor_hours": 5.0,
+          "max_parts_cost": 1500,
+          "clause": "Elevate HVAC §3.1: Mini-split air conditioning units covered only when capacity does not exceed 5 tons per unit."
+        },
+        "diverter_valve": {
+          "covered": true,
+          "benefit_max": 1500,
+          "max_labor_hours": 2.5,
+          "max_parts_cost": 220,
+          "clause": "Elevate Plumbing §3.7: Shower & tub diverter valves covered per bathroom service request."
+        },
+        "gas_furnace": {
+          "covered": true,
+          "benefit_max": 5000,
+          "max_labor_hours": 5.0,
+          "max_parts_cost": 1200,
+          "clause": "Elevate HVAC §3.2: Central heating gas furnace, blower motor, burners, induced draft motor, and control boards covered."
+        },
+        "cosmetic_trim": {
+          "covered": false,
+          "benefit_max": 0,
+          "max_labor_hours": 0,
+          "max_parts_cost": 0,
+          "clause": "Elevate §5.8: Cosmetic panels, racks, knobs, handles, and trim are excluded."
+        }
+      }
+    },
+    "hghw_home_premier": {
+      "plan_id": "hghw_home_premier",
+      "tenant": "hghw",
+      "tenant_name": "Home Guard Home Warranty",
+      "erp_target": "Oracle NetSuite",
+      "kind": "home_warranty",
+      "service_fee": 90,
+      "recall_window_days": 30,
+      "waiting_period_days": 30,
+      "waiting_period_miles": 0,
+      "waiting_period_clause": "HGHW §2.0: 30-day waiting period unless seller coverage or closing inspection waiver applies.",
+      "exclusions_clause": "HGHW §6.1: Excludes pre-existing defects, lack of maintenance, code upgrades, and commercial usage.",
+      "default_benefit_max": 3500,
+      "aggregate_cap": 20000,
+      "auto_approve_limit": 650,
+      "max_labor_rate": 110,
+      "preferred_supplier_sourcing": true,
+      "sourcing_threshold": 225,
+      "oem_parts_included": false,
+      "teardown_threshold": 0,
+      "components": {
+        "dishwasher": {
+          "covered": true,
+          "benefit_max": 3500,
+          "max_labor_hours": 3.0,
+          "max_parts_cost": 400,
+          "clause": "HGHW Appliances §3.3: Built-in kitchen dishwasher pump, motor, timer, drain assembly covered; $90 service fee required before NetSuite SR opens unless 30-day free recall."
+        },
+        "water_heater": {
+          "covered": true,
+          "benefit_max": 2500,
+          "max_labor_hours": 4.0,
+          "max_parts_cost": 900,
+          "clause": "HGHW Plumbing §4.1: Tank water heater elements, thermostat, gas valve, and tank failure up to $2,500."
+        },
+        "gas_furnace": {
+          "covered": true,
+          "benefit_max": 4000,
+          "max_labor_hours": 4.5,
+          "max_parts_cost": 1100,
+          "clause": "HGHW Heating §3.5: Forced air gas furnace covered; any reported gas odor must trigger immediate safety evacuation guidance prior to policy verification."
+        },
+        "electrical_switch": {
+          "covered": true,
+          "benefit_max": 1500,
+          "max_labor_hours": 2.0,
+          "max_parts_cost": 150,
+          "clause": "HGHW Electrical §4.4: Interior switches, breakers, and wiring covered; scheduled dispatch cannot be reassigned after contractor acceptance."
+        },
+        "cosmetic_trim": {
+          "covered": false,
+          "benefit_max": 0,
+          "max_labor_hours": 0,
+          "max_parts_cost": 0,
+          "clause": "HGHW §6.7: Non-mechanical cosmetic items and cabinetry are excluded."
+        }
+      }
+    },
+    "naac_auto_exclusionary": {
+      "plan_id": "naac_auto_exclusionary",
+      "tenant": "naac",
+      "tenant_name": "North American Auto Care",
+      "erp_target": "PCMI PCRS",
+      "kind": "auto_vsc",
+      "service_fee": 100,
+      "recall_window_days": 30,
+      "waiting_period_days": 30,
+      "waiting_period_miles": 1000,
+      "waiting_period_clause": "NAAC VSC §1.4: Coverage begins 30 calendar days AND 1,000 miles after contract purchase date.",
+      "exclusions_clause": "NAAC VSC §7.2: Excludes pre-existing mechanical breakdowns, missed manufacturer maintenance intervals, collision/accidental damage, and commercial fleet use.",
+      "default_benefit_max": 12000,
+      "aggregate_cap": 30000,
+      "auto_approve_limit": 1200,
+      "max_labor_rate": 165,
+      "preferred_supplier_sourcing": true,
+      "sourcing_threshold": 400,
+      "oem_parts_included": false,
+      "teardown_threshold": 2500,
+      "components": {
+        "transmission": {
+          "covered": true,
+          "benefit_max": 8500,
+          "max_labor_hours": 10.5,
+          "max_parts_cost": 4200,
+          "clause": "NAAC Exclusionary §3.1: Automatic & manual transmission assemblies, torque converter, valve body, and internal lubricated parts covered; claims >= $2,500 require inspector teardown verification."
+        },
+        "alternator": {
+          "covered": true,
+          "benefit_max": 2000,
+          "max_labor_hours": 2.5,
+          "max_parts_cost": 550,
+          "clause": "NAAC Exclusionary §3.4: Electrical alternator, voltage regulator, and starter motor covered per ALLDATA/Mitchell labor guide."
+        },
+        "water_pump": {
+          "covered": true,
+          "benefit_max": 2200,
+          "max_labor_hours": 4.0,
+          "max_parts_cost": 450,
+          "clause": "NAAC Exclusionary §3.2: Engine cooling water pump, radiator, and thermostat covered."
+        },
+        "brake_pads": {
+          "covered": false,
+          "benefit_max": 0,
+          "max_labor_hours": 0,
+          "max_parts_cost": 0,
+          "clause": "NAAC Exclusionary §7.1(a): Friction wear items (brake pads, rotors, wiper blades, tires, clutch linings) are explicitly excluded."
+        }
+      }
+    },
+    "naac_auto_powertrain": {
+      "plan_id": "naac_auto_powertrain",
+      "tenant": "naac",
+      "tenant_name": "North American Auto Care",
+      "erp_target": "PCMI PCRS",
+      "kind": "auto_vsc",
+      "service_fee": 100,
+      "recall_window_days": 30,
+      "waiting_period_days": 30,
+      "waiting_period_miles": 1000,
+      "waiting_period_clause": "NAAC Powertrain §1.4: Coverage begins 30 calendar days AND 1,000 miles after contract purchase date.",
+      "exclusions_clause": "NAAC Powertrain §7.2: Named-component powertrain coverage only; excludes pre-existing failures, lack of maintenance, accidental damage, and commercial use.",
+      "default_benefit_max": 7500,
+      "aggregate_cap": 15000,
+      "auto_approve_limit": 1000,
+      "max_labor_rate": 155,
+      "preferred_supplier_sourcing": true,
+      "sourcing_threshold": 350,
+      "oem_parts_included": false,
+      "teardown_threshold": 2500,
+      "components": {
+        "transmission": {
+          "covered": true,
+          "benefit_max": 7500,
+          "max_labor_hours": 10.0,
+          "max_parts_cost": 3800,
+          "clause": "NAAC Powertrain §2.2: Transmission case, internal lubricated components, and torque converter covered."
+        },
+        "water_pump": {
+          "covered": true,
+          "benefit_max": 1800,
+          "max_labor_hours": 3.5,
+          "max_parts_cost": 380,
+          "clause": "NAAC Powertrain §2.1: Engine internally lubricated parts and water pump covered."
+        },
+        "alternator": {
+          "covered": false,
+          "benefit_max": 0,
+          "max_labor_hours": 0,
+          "max_parts_cost": 0,
+          "clause": "NAAC Powertrain §2.9: Electrical components (alternator, infotainment, sensors) are not named components on Powertrain plans."
+        },
+        "brake_pads": {
+          "covered": false,
+          "benefit_max": 0,
+          "max_labor_hours": 0,
+          "max_parts_cost": 0,
+          "clause": "NAAC Powertrain §7.1: Friction maintenance wear items excluded."
+        }
+      }
+    }
+  }
+}

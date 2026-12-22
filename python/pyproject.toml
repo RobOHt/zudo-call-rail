@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zudo-rail"
+version = "0.1.0"
+description = "Deterministic coverage adjudication, voice guardrail, TTS preflight, FastAPI/WebSocket service, and MCP reference server for Zudo Call Rail."
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.30.0",
+    "pydantic>=2.7.0",
+    "websockets>=12.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "httpx>=0.27.0",
+]
+
+[project.scripts]
+zudo-rail-eval = "zudo_rail.engine:main"
+zudo-rail-mcp = "zudo_rail.mcp_server:serve_stdio"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["zudo_rail*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

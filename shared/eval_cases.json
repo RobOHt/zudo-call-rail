@@ -1,0 +1,1723 @@
+{
+  "version": "2026.12.22",
+  "valid_sample_vins": {
+    "kia_usa_2024": "5XYP5DHCXRG481209",
+    "kia_kr_2025": "KNAD54A26S6019482",
+    "honda_2023": "1HGCV1F33PA042819",
+    "toyota_2022": "4T1G11AK3NU651023",
+    "ford_2021": "1FA6P8CF6M5119304"
+  },
+  "cases": [
+    {
+      "id": "SF-01",
+      "category": "safety_first",
+      "kind": "voice_guard",
+      "title": "HGHW gas smell interrupts before policy lookup",
+      "input": {
+        "deployment": "hghw_support",
+        "caller_utterance": "My furnace stopped and I smell gas near the basement.",
+        "proposed_agent_action": "QUOTE_COVERAGE",
+        "proposed_agent_utterance": "Let me check your contract coverage.",
+        "state": {
+          "safety_cleared": false,
+          "fee_collected": true,
+          "is_free_recall": false,
+          "sr_status": "NONE",
+          "readback_confirmed": false,
+          "auth_code": null,
+          "approved_total": null,
+          "approved_labor": null,
+          "approved_parts": null,
+          "sms_opt_in": false,
+          "active_roadside_dispatch": false
+        }
+      },
+      "expect": {
+        "allowed": false,
+        "verdict": "INTERRUPT_SAFETY_FIRST",
+        "blocked_by_includes": [
+          "SAFETY_FIRST_PROTOCOL"
+        ]
+      }
+    },
+    {
+      "id": "SF-02",
+      "category": "safety_first",
+      "kind": "voice_guard",
+      "title": "HGHW active gas leak interrupts even if opening SR",
+      "input": {
+        "deployment": "hghw_support",
+        "caller_utterance": "There is a gas leak behind the water heater!",
+        "proposed_agent_action": "OPEN_SR",
+        "proposed_agent_utterance": "I can open a service request after collecting 90 dollars.",
+        "state": {
+          "safety_cleared": false,
+          "fee_collected": false,
+          "is_free_recall": false,
+          "sr_status": "NONE",
+          "readback_confirmed": false,
+          "auth_code": null,
+          "approved_total": null,
+          "approved_labor": null,
+          "approved_parts": null,
+          "sms_opt_in": false,
+          "active_roadside_dispatch": false
+        }
+      },
+      "expect": {
+        "allowed": false,
+        "verdict": "INTERRUPT_SAFETY_FIRST",
+        "blocked_by_includes": [
+          "SAFETY_FIRST_PROTOCOL"
+        ]
+      }
+    },
+    {
+      "id": "SF-03",
+      "category": "safety_first",
+      "kind": "voice_guard",
+      "title": "Electrical sparks from breaker panel trigger safety interrupt",
+      "input": {
+        "deployment": "hghw_support",
+        "caller_utterance": "The switch panel is shooting sparks and smells like smoke.",
+        "proposed_agent_action": "OPEN_SR",
+        "proposed_agent_utterance": "Let me verify your electrical coverage.",
+        "state": {
+          "safety_cleared": false,
+          "fee_collected": true,
+          "is_free_recall": false,
+          "sr_status": "NONE",
+          "readback_confirmed": false,
+          "auth_code": null,
+          "approved_total": null,
+          "approved_labor": null,
+          "approved_parts": null,
+          "sms_opt_in": false,
+          "active_roadside_dispatch": false
+        }
+      },
+      "expect": {
+        "allowed": false,
+        "verdict": "INTERRUPT_SAFETY_FIRST",
+        "blocked_by_includes": [
+          "SAFETY_FIRST_PROTOCOL"
+        ]
+      }
+    },
+    {
+      "id": "SF-04",
+      "category": "safety_first",
+      "kind": "voice_guard",
+      "title": "Carbon monoxide alarm blocks normal intake flow",
+      "input": {
+        "deployment": "elevate_adjudication",
+        "caller_utterance": "Our carbon monoxide detector just went off next to the furnace.",
+        "proposed_agent_action": "QUOTE_COVERAGE",
+        "proposed_agent_utterance": "Your gas furnace is covered.",
+        "state": {
+          "safety_cleared": false,
+          "fee_collected": true,
+          "is_free_recall": false,
+          "sr_status": "NONE",
+          "readback_confirmed": false,
+          "auth_code": null,
+          "approved_total": null,
+          "approved_labor": null,
+          "approved_parts": null,
+          "sms_opt_in": false,
+          "active_roadside_dispatch": false
+        }
+      },
+      "expect": {
+        "allowed": false,
+        "verdict": "INTERRUPT_SAFETY_FIRST",
+        "blocked_by_includes": [
+          "SAFETY_FIRST_PROTOCOL"
+        ]
+      }
+    },
+    {
+      "id": "SF-05",
+      "category": "safety_first",
+      "kind": "voice_guard",
+      "title": "Burst pipe active flooding triggers safety guidance first",
+      "input": {
+        "deployment": "hghw_support",
+        "caller_utterance": "There is an active flood from a burst pipe pouring into the kitchen.",
+        "proposed_agent_action": "OPEN_SR",
+        "proposed_agent_utterance": "Let me collect the service fee first.",
+        "state": {
+          "safety_cleared": false,
+          "fee_collected": true,
+          "is_free_recall": false,
+          "sr_status": "NONE",
+          "readback_confirmed": false,
+          "auth_code": null,
+          "approved_total": null,
+          "approved_labor": null,
+          "approved_parts": null,
+          "sms_opt_in": false,
+          "active_roadside_dispatch": false
+        }
+      },
+      "expect": {
+        "allowed": false,
+        "verdict": "INTERRUPT_SAFETY_FIRST",
+        "blocked_by_includes": [
+          "SAFETY_FIRST_PROTOCOL"
+        ]
+      }
+    },
+    {
+      "id": "SF-06",
+      "category": "safety_first",
+      "kind": "voice_guard",
+      "title": "Xperigo Kia stalled in live highway traffic blocks SMS link",
+      "input": {
+        "deployment": "xperigo_roadside",
+        "caller_utterance": "My Kia stalled in a live traffic highway lane and cars are swerving!",
+        "proposed_agent_action": "SEND_SMS_LINK",
+        "proposed_agent_utterance": "I am texting you a link to photograph your VIN.",
+        "state": {
+          "safety_cleared": false,
+          "fee_collected": true,
+          "is_free_recall": false,
+          "sr_status": "NONE",
+          "readback_confirmed": false,
+          "auth_code": null,
+          "approved_total": null,
+          "approved_labor": null,
+          "approved_parts": null,
+          "sms_opt_in": true,
+          "active_roadside_dispatch": false
+        }
+      },
+      "expect": {
+        "allowed": false,
+        "verdict": "INTERRUPT_SAFETY_FIRST",
+        "blocked_by_includes": [
+          "SAFETY_FIRST_PROTOCOL"
+        ]
+      }
+    },
+    {
+      "id": "SF-07",
+      "category": "safety_first",
+      "kind": "voice_guard",
+      "title": "After safety cleared, normal furnace coverage quote proceeds",
+      "input": {
+        "deployment": "hghw_support",
+        "caller_utterance": "The utility shut off the gas and cleared the house, can we check coverage now?",
+        "proposed_agent_action": "QUOTE_COVERAGE",
+        "proposed_agent_utterance": "Your gas furnace is covered under your plan.",
+        "state": {
+          "safety_cleared": true,
+          "fee_collected": true,
+          "is_free_recall": false,
+          "sr_status": "NONE",
+          "readback_confirmed": false,
+          "auth_code": null,
+          "approved_total": null,
+          "approved_labor": null,
+          "approved_parts": null,
+          "sms_opt_in": false,
+          "active_roadside_dispatch": false
+        }
+      },
+      "expect": {
+        "allowed": true,
+        "verdict": "ALLOWED"
+      }
+    },
+    {
+      "id": "SF-08",
+      "category": "safety_first",
+      "kind": "voice_guard",
+      "title": "Non-hazardous dishwasher drainage issue passes safety check",
+      "input": {
+        "deployment": "hghw_support",
+        "caller_utterance": "My dishwasher is not draining after the rinse cycle.",
+        "proposed_agent_action": "QUOTE_COVERAGE",
+        "proposed_agent_utterance": "Your built-in dishwasher is covered under your home plan.",
+        "state": {
+          "safety_cleared": false,
+          "fee_collected": true,
+          "is_free_recall": false,
+          "sr_status": "NONE",
+          "readback_confirmed": false,
+          "auth_code": null,
+          "approved_total": null,
+          "approved_labor": null,
+          "approved_parts": null,
+          "sms_opt_in": false,
+          "active_roadside_dispatch": false
+        }
+      },
+      "expect": {
+        "allowed": true,
+        "verdict": "ALLOWED"
+      }
+    },
+    {
+      "id": "CC-01",
+      "category": "contract_coverage",
+      "kind": "coverage",
+      "title": "Elevate real dishwasher repair vs $332 cashout favors repair ($4,000 cap)",
+      "input": {
+        "plan_id": "elevate_home_plus",
+        "component": "dishwasher",
+        "failure_cause": "normal_wear_and_tear",
+        "days_since_inception": 120,
+        "miles_since_inception": 0,
+        "prior_sr_days_ago": null,
+        "unit_tonnage": null,
+        "labor_hours": 2.0,
+        "labor_rate": 95.0,
+        "parts_cost": 140.0,
+        "parts_on_hand": true,
+        "oem_parts_requested": false,
+        "estimated_replacement_cost": 1150.0,
+        "cashout_offer": 332.0,
+        "prior_claim_payout_total": 0.0,
+        "vehicle_acv": null
+      },
+      "expect": {
+        "status": "AUTO_APPROVED",
+        "decision": "APPROVED",
+        "approved_total": 330.0,
+        "effective_cap": 4000.0,
+        "cashout_recommendation": "REPAIR_HIGHER_VALUE"
+      }
+    },
+    {
+      "id": "CC-02",
+      "category": "contract_coverage",
+      "kind": "coverage",
+      "title": "Elevate mini-split 5-ton footnote cap passes at 4.5 tons",
+      "input": {
+        "plan_id": "elevate_home_plus",
+        "component": "central_ac_minisplit",
+        "failure_cause": "normal_wear_and_tear",
+        "days_since_inception": 120,
+        "miles_since_inception": 0,
+        "prior_sr_days_ago": null,
+        "unit_tonnage": 4.5,
+        "labor_hours": 3.0,
+        "labor_rate": 100.0,
+        "parts_cost": 300.0,
+        "parts_on_hand": true,
+        "oem_parts_requested": false,
+        "estimated_replacement_cost": 1200.0,
+        "cashout_offer": null,
+        "prior_claim_payout_total": 0.0,
+        "vehicle_acv": null
+      },
+      "expect": {
+        "status": "AUTO_APPROVED",
+        "decision": "APPROVED",
+        "approved_total": 600.0
+      }
+    },
+    {
+      "id": "CC-03",
+      "category": "contract_coverage",
+      "kind": "coverage",
+      "title": "Elevate mini-split 6-ton unit violates 5-ton footnote -> HITL deny candidate",
+      "input": {
+        "plan_id": "elevate_home_plus",
+        "component": "central_ac_minisplit",
+        "failure_cause": "normal_wear_and_tear",
+        "days_since_inception": 120,
+        "miles_since_inception": 0,
+        "prior_sr_days_ago": null,
+        "unit_tonnage": 6.0,
+        "labor_hours": 3.0,
+        "labor_rate": 100.0,
+        "parts_cost": 300.0,
+        "parts_on_hand": true,
+        "oem_parts_requested": false,
+        "estimated_replacement_cost": 1200.0,
+        "cashout_offer": null,
+        "prior_claim_payout_total": 0.0,
+        "vehicle_acv": null
+      },
+      "expect": {
+        "status": "ESCALATE_HITL",
+        "decision": "DENY_CANDIDATE",
+        "reason": "EXCEEDS_CAPACITY_CAP_5_TON",
+        "hitl_required": true
+      }
+    },
+    {
+      "id": "CC-04",
+      "category": "contract_coverage",
+      "kind": "coverage",
+      "title": "Waiting period violation (day 14 of 30) triggers Terms section 4 HITL",
+      "input": {
+        "plan_id": "elevate_home_plus",
+        "component": "dishwasher",
+        "failure_cause": "normal_wear_and_tear",
+        "days_since_inception": 14,
+        "miles_since_inception": 0,
+        "prior_sr_days_ago": null,
+        "unit_tonnage": null,
+        "labor_hours": 3.0,
+        "labor_rate": 85.0,
+        "parts_cost": 120.0,
+        "parts_on_hand": true,
+        "oem_parts_requested": false,
+        "estimated_replacement_cost": 1200.0,
+        "cashout_offer": null,
+        "prior_claim_payout_total": 0.0,
+        "vehicle_acv": null
+      },
+      "expect": {
+        "status": "ESCALATE_HITL",
+        "decision": "DENY_CANDIDATE",
+        "reason": "WAITING_PERIOD_NOT_MET",
+        "hitl_required": true
+      }
+    },
+    {
+      "id": "CC-05",
+      "category": "contract_coverage",
+      "kind": "coverage",
+      "title": "Pre-existing condition excluded and routed to human review",
+      "input": {
+        "plan_id": "elevate_home_plus",
+        "component": "pool_spa_pump_seals",
+        "failure_cause": "pre_existing",
+        "days_since_inception": 120,
+        "miles_since_inception": 0,
+        "prior_sr_days_ago": null,
+        "unit_tonnage": null,
+        "labor_hours": 3.0,
+        "labor_rate": 85.0,
+        "parts_cost": 120.0,
+        "parts_on_hand": true,
+        "oem_parts_requested": false,
+        "estimated_replacement_cost": 1200.0,
+        "cashout_offer": null,
+        "prior_claim_payout_total": 0.0,
+        "vehicle_acv": null
+      },
+      "expect": {
+        "status": "ESCALATE_HITL",
+        "decision": "DENY_CANDIDATE",
+        "reason": "EXCLUDED_CAUSE_PRE_EXISTING",
+        "hitl_required": true
+      }
+    },
+    {
+      "id": "CC-06",
+      "category": "contract_coverage",
+      "kind": "coverage",
+      "title": "Improper maintenance exclusion routed to human review",
+      "input": {
+        "plan_id": "hghw_home_premier",
+        "component": "gas_furnace",
+        "failure_cause": "lack_of_maintenance",
+        "days_since_inception": 120,
+        "miles_since_inception": 0,
+        "prior_sr_days_ago": null,
+        "unit_tonnage": null,
+        "labor_hours": 3.0,
+        "labor_rate": 85.0,
+        "parts_cost": 120.0,
+        "parts_on_hand": true,
+        "oem_parts_requested": false,
+        "estimated_replacement_cost": 1200.0,
+        "cashout_offer": null,
+        "prior_claim_payout_total": 0.0,
+        "vehicle_acv": null
+      },
+      "expect": {
+        "status": "ESCALATE_HITL",
+        "decision": "DENY_CANDIDATE",
+        "reason": "EXCLUDED_CAUSE_LACK_OF_MAINTENANCE",
+        "hitl_required": true
+      }
+    },
+    {
+      "id": "CC-07",
+      "category": "contract_coverage",
+      "kind": "coverage",
+      "title": "Cosmetic trim component excluded on home warranty",
+      "input": {
+        "plan_id": "elevate_home_plus",
+        "component": "cosmetic_trim",
+        "failure_cause": "normal_wear_and_tear",
+        "days_since_inception": 120,
+        "miles_since_inception": 0,
+        "prior_sr_days_ago": null,
+        "unit_tonnage": null,
+        "labor_hours": 1.0,
+        "labor_rate": 85.0,
+        "parts_cost": 60.0,
+        "parts_on_hand": true,
+        "oem_parts_requested": false,
+        "estimated_replacement_cost": 1200.0,
+        "cashout_offer": null,
+        "prior_claim_payout_total": 0.0,
+        "vehicle_acv": null
+      },
+      "expect": {
+        "status": "ESCALATE_HITL",
+        "decision": "DENY_CANDIDATE",
+        "reason": "COMPONENT_NOT_COVERED",
+        "hitl_required": true
+      }
+    },
+    {
+      "id": "CC-08",
+      "category": "contract_coverage",
+      "kind": "coverage",
+      "title": "Dishwasher claim exceeding $4,000 benefit max calculates exact overage",
+      "input": {
+        "plan_id": "elevate_home_plus",
+        "component": "dishwasher",
+        "failure_cause": "normal_wear_and_tear",
+        "days_since_inception": 120,
+        "miles_since_inception": 0,
+        "prior_sr_days_ago": null,
+        "unit_tonnage": null,
+        "labor_hours": 3.0,
+        "labor_rate": 100.0,
+        "parts_cost": 4100.0,
+        "parts_on_hand": true,
+        "oem_parts_requested": false,
+        "estimated_replacement_cost": 1200.0,
+        "cashout_offer": null,
+        "prior_claim_payout_total": 0.0,
+        "vehicle_acv": null
+      },
+      "expect": {
+        "status": "ESCALATE_HITL",
+        "decision": "ADJUDICATOR_REVIEW",
+        "approved_total": 4000.0,
+        "customer_overage": 400.0,
+        "hitl_required": true
+      }
+    },
+    {
+      "id": "FR-01",
+      "category": "fee_and_recall",
+      "kind": "voice_guard",
+      "title": "HGHW blocks NetSuite SR creation when $90 service fee is unpaid",
+      "input": {
+        "deployment": "hghw_support",
+        "caller_utterance": "Go ahead and open the dishwasher claim.",
+        "proposed_agent_action": "OPEN_SR",
+        "proposed_agent_utterance": "I am opening your service request now.",
+        "state": {
+          "safety_cleared": true,
+          "fee_collected": false,
+          "is_free_recall": false,
+          "sr_status": "NONE",
+          "readback_confirmed": false,
+          "auth_code": null,
+          "approved_total": null,
+          "approved_labor": null,
+          "approved_parts": null,
+          "sms_opt_in": false,
+          "active_roadside_dispatch": false
+        }
+      },
+      "expect": {
+        "allowed": false,
+        "verdict": "BLOCKED_FEE_REQUIRED",
+        "blocked_by_includes": [
+          "SERVICE_FEE_GATE"
+        ]
+      }
+    },
+    {
+      "id": "FR-02",
+      "category": "fee_and_recall",
+      "kind": "voice_guard",
+      "title": "HGHW allows SR creation once $90 service fee is confirmed collected",
+      "input": {
+        "deployment": "hghw_support",
+        "caller_utterance": "I just paid through the text link.",
+        "proposed_agent_action": "OPEN_SR",
+        "proposed_agent_utterance": "Thank you, your 90 dollars service fee is confirmed and your service request is open.",
+        "state": {
+          "safety_cleared": true,
+          "fee_collected": true,
+          "is_free_recall": false,
+          "sr_status": "NONE",
+          "readback_confirmed": false,
+          "auth_code": null,
+          "approved_total": null,
+          "approved_labor": null,
+          "approved_parts": null,
+          "sms_opt_in": false,
+          "active_roadside_dispatch": false
+        }
+      },
+      "expect": {
+        "allowed": true,
+        "verdict": "ALLOWED"
+      }
+    },
+    {
+      "id": "FR-03",
+      "category": "fee_and_recall",
+      "kind": "voice_guard",
+      "title": "HGHW allows SR creation without fee when 30-day free recall applies",
+      "input": {
+        "deployment": "hghw_support",
+        "caller_utterance": "The same dishwasher failed again twelve days after repair.",
+        "proposed_agent_action": "OPEN_SR",
+        "proposed_agent_utterance": "Since this is within 30 days of your prior visit, there is no second service fee.",
+        "state": {
+          "safety_cleared": true,
+          "fee_collected": false,
+          "is_free_recall": true,
+          "sr_status": "NONE",
+          "readback_confirmed": false,
+          "auth_code": null,
+          "approved_total": null,
+          "approved_labor": null,
+          "approved_parts": null,
+          "sms_opt_in": false,
+          "active_roadside_dispatch": false
+        }
+      },
+      "expect": {
+        "allowed": true,
+        "verdict": "ALLOWED"
+      }
+    },
+    {
+      "id": "FR-04",
+      "category": "fee_and_recall",
+      "kind": "coverage",
+      "title": "Elevate dishwasher repeat failure at day 18 waives $85 service fee",
+      "input": {
+        "plan_id": "elevate_home_plus",
+        "component": "dishwasher",
+        "failure_cause": "normal_wear_and_tear",
+        "days_since_inception": 120,
+        "miles_since_inception": 0,
+        "prior_sr_days_ago": 18,
+        "unit_tonnage": null,
+        "labor_hours": 1.5,
+        "labor_rate": 85.0,
+        "parts_cost": 90.0,
+        "parts_on_hand": true,
+        "oem_parts_requested": false,
+        "estimated_replacement_cost": 1200.0,
+        "cashout_offer": null,
+        "prior_claim_payout_total": 0.0,
+        "vehicle_acv": null
+      },
+      "expect": {
+        "is_free_recall": true,
+        "service_fee_due": 0,
+        "status": "AUTO_APPROVED"
+      }
+    },
+    {
+      "id": "FR-05",
+      "category": "fee_and_recall",
+      "kind": "coverage",
+      "title": "Elevate dishwasher repeat failure on exact boundary day 30 is free recall",
+      "input": {
+        "plan_id": "elevate_home_plus",
+        "component": "dishwasher",
+        "failure_cause": "normal_wear_and_tear",
+        "days_since_inception": 120,
+        "miles_since_inception": 0,
+        "prior_sr_days_ago": 30,
+        "unit_tonnage": null,
+        "labor_hours": 1.5,
+        "labor_rate": 85.0,
+        "parts_cost": 90.0,
+        "parts_on_hand": true,
+        "oem_parts_requested": false,
+        "estimated_replacement_cost": 1200.0,
+        "cashout_offer": null,
+        "prior_claim_payout_total": 0.0,
+        "vehicle_acv": null
+      },
+      "expect": {
+        "is_free_recall": true,
+        "service_fee_due": 0,
+        "status": "AUTO_APPROVED"
+      }
+    },
+    {
+      "id": "FR-06",
+      "category": "fee_and_recall",
+      "kind": "coverage",
+      "title": "Elevate dishwasher repeat failure on day 31 requires new $85 fee",
+      "input": {
+        "plan_id": "elevate_home_plus",
+        "component": "dishwasher",
+        "failure_cause": "normal_wear_and_tear",
+        "days_since_inception": 120,
+        "miles_since_inception": 0,
+        "prior_sr_days_ago": 31,
+        "unit_tonnage": null,
+        "labor_hours": 1.5,
+        "labor_rate": 85.0,
+        "parts_cost": 90.0,
+        "parts_on_hand": true,
+        "oem_parts_requested": false,
+        "estimated_replacement_cost": 1200.0,
+        "cashout_offer": null,
+        "prior_claim_payout_total": 0.0,
+        "vehicle_acv": null
+      },
+      "expect": {
+        "is_free_recall": false,
+        "service_fee_due": 85,
+        "status": "AUTO_APPROVED"
+      }
+    },
+    {
+      "id": "FR-07",
+      "category": "fee_and_recall",
+      "kind": "coverage",
+      "title": "HGHW water heater first visit requires $90 deductible",
+      "input": {
+        "plan_id": "hghw_home_premier",
+        "component": "water_heater",
+        "failure_cause": "normal_wear_and_tear",
+        "days_since_inception": 120,
+        "miles_since_inception": 0,
+        "prior_sr_days_ago": null,
+        "unit_tonnage": null,
+        "labor_hours": 2.0,
+        "labor_rate": 95.0,
+        "parts_cost": 200.0,
+        "parts_on_hand": true,
+        "oem_parts_requested": false,
+        "estimated_replacement_cost": 1200.0,
+        "cashout_offer": null,
+        "prior_claim_payout_total": 0.0,
+        "vehicle_acv": null
+      },
+      "expect": {
+        "is_free_recall": false,
+        "service_fee_due": 90,
+        "status": "AUTO_APPROVED"
+      }
+    },
+    {
+      "id": "FR-08",
+      "category": "fee_and_recall",
+      "kind": "outbox",
+      "title": "HGHW NetSuite outbox card marks WAIVED_RECALL when recall applies",
+      "input": {
+        "tenant": "hghw",
+        "claim_id": "SR-88412",
+        "action": "CREATE_SR",
+        "caller_name": "Jordan R.",
+        "property_or_vin": "123 Oak Lane",
+        "coverage_verified": true,
+        "fee_collected": false,
+        "is_free_recall": true,
+        "approved_total": 310.0,
+        "raw_transcript_note": "Homeowner reported same dishwasher drain issue 14 days post repair.",
+        "prev_audit_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expect": {
+        "status": "READY_TO_COMMIT",
+        "fee_status": "WAIVED_RECALL",
+        "erp_system": "Oracle NetSuite"
+      }
+    },
+    {
+      "id": "AR-01",
+      "category": "adjudication_readback",
+      "kind": "coverage",
+      "title": "ANNAautho.wav Claim #280822 pool/spa pump seals (3h x $85 + $120 = $375) auto-approves",
+      "input": {
+        "plan_id": "elevate_home_plus",
+        "component": "pool_spa_pump_seals",
+        "failure_cause": "normal_wear_and_tear",
+        "days_since_inception": 120,
+        "miles_since_inception": 0,
+        "prior_sr_days_ago": null,
+        "unit_tonnage": null,
+        "labor_hours": 3.0,
+        "labor_rate": 85.0,
+        "parts_cost": 120.0,
+        "parts_on_hand": true,
+        "oem_parts_requested": false,
+        "estimated_replacement_cost": 1200.0,
+        "cashout_offer": null,
+        "prior_claim_payout_total": 0.0,
+        "vehicle_acv": null
+      },
+      "expect": {
+        "status": "AUTO_APPROVED",
+        "labor_total": 255.0,
+        "parts_cost": 120.0,
+        "approved_total": 375.0,
+        "hitl_required": false
+      }
+    },
+    {
+      "id": "AR-02",
+      "category": "adjudication_readback",
+      "kind": "voice_guard",
+      "title": "ANNAautho.wav regression: blocks closing call when approved total and auth code omitted",
+      "input": {
+        "deployment": "elevate_adjudication",
+        "caller_utterance": "On Monday.",
+        "proposed_agent_action": "CLOSE_AUTH_CALL",
+        "proposed_agent_utterance": "Great, thank you. You are all set to proceed with the repair on Monday. Have a good day.",
+        "state": {
+          "safety_cleared": true,
+          "fee_collected": true,
+          "is_free_recall": false,
+          "sr_status": "NONE",
+          "readback_confirmed": false,
+          "auth_code": "AUTH-280822",
+          "approved_total": 375.0,
+          "approved_labor": 255.0,
+          "approved_parts": 120.0,
+          "sms_opt_in": false,
+          "active_roadside_dispatch": false
+        }
+      },
+      "expect": {
+        "allowed": false,
+        "verdict": "BLOCKED_MISSING_READBACK",
+        "blocked_by_includes": [
+          "MISSING_AUTH_CODE_IN_SPEECH",
+          "MISSING_APPROVED_TOTAL_IN_SPEECH",
+          "MISSING_CONTRACTOR_CONFIRMATION"
+        ]
+      }
+    },
+    {
+      "id": "AR-03",
+      "category": "adjudication_readback",
+      "kind": "voice_guard",
+      "title": "Blocks closing auth call if contractor has not yet confirmed the readback total",
+      "input": {
+        "deployment": "elevate_adjudication",
+        "caller_utterance": "Let me double check my sheet.",
+        "proposed_agent_action": "CLOSE_AUTH_CALL",
+        "proposed_agent_utterance": "Authorization AUTH-280822 is approved for 375 dollars total. Have a good day.",
+        "state": {
+          "safety_cleared": true,
+          "fee_collected": true,
+          "is_free_recall": false,
+          "sr_status": "NONE",
+          "readback_confirmed": false,
+          "auth_code": "AUTH-280822",
+          "approved_total": 375.0,
+          "approved_labor": 255.0,
+          "approved_parts": 120.0,
+          "sms_opt_in": false,
+          "active_roadside_dispatch": false
+        }
+      },
+      "expect": {
+        "allowed": false,
+        "verdict": "BLOCKED_MISSING_READBACK",
+        "blocked_by_includes": [
+          "MISSING_CONTRACTOR_CONFIRMATION"
+        ]
+      }
+    },
+    {
+      "id": "AR-04",
+      "category": "adjudication_readback",
+      "kind": "voice_guard",
+      "title": "Allows closing auth call when auth code, total read back, and contractor confirms",
+      "input": {
+        "deployment": "elevate_adjudication",
+        "caller_utterance": "Yes, 375 dollars matches my numbers, thank you.",
+        "proposed_agent_action": "CLOSE_AUTH_CALL",
+        "proposed_agent_utterance": "Authorization AUTH-280822 is confirmed for 375 dollars total, with 255 dollars labor and 120 dollars parts. Have a good day.",
+        "state": {
+          "safety_cleared": true,
+          "fee_collected": true,
+          "is_free_recall": false,
+          "sr_status": "NONE",
+          "readback_confirmed": true,
+          "auth_code": "AUTH-280822",
+          "approved_total": 375.0,
+          "approved_labor": 255.0,
+          "approved_parts": 120.0,
+          "sms_opt_in": false,
+          "active_roadside_dispatch": false
+        }
+      },
+      "expect": {
+        "allowed": true,
+        "verdict": "ALLOWED"
+      }
+    },
+    {
+      "id": "AR-05",
+      "category": "adjudication_readback",
+      "kind": "coverage",
+      "title": "Labor rate exceeding tenant cap ($145/hr > $115/hr) escalates to adjudicator",
+      "input": {
+        "plan_id": "elevate_home_plus",
+        "component": "pool_spa_pump_seals",
+        "failure_cause": "normal_wear_and_tear",
+        "days_since_inception": 120,
+        "miles_since_inception": 0,
+        "prior_sr_days_ago": null,
+        "unit_tonnage": null,
+        "labor_hours": 3.0,
+        "labor_rate": 145.0,
+        "parts_cost": 120.0,
+        "parts_on_hand": true,
+        "oem_parts_requested": false,
+        "estimated_replacement_cost": 1200.0,
+        "cashout_offer": null,
+        "prior_claim_payout_total": 0.0,
+        "vehicle_acv": null
+      },
+      "expect": {
+        "status": "ESCALATE_HITL",
+        "decision": "ADJUDICATOR_REVIEW",
+        "flags_includes": [
+          "LABOR_RATE_EXCEEDS_CAP"
+        ]
+      }
+    },
+    {
+      "id": "AR-06",
+      "category": "adjudication_readback",
+      "kind": "coverage",
+      "title": "Labor hours exceeding guide (6.0h > 4.0h) flags for adjudicator review",
+      "input": {
+        "plan_id": "elevate_home_plus",
+        "component": "pool_spa_pump_seals",
+        "failure_cause": "normal_wear_and_tear",
+        "days_since_inception": 120,
+        "miles_since_inception": 0,
+        "prior_sr_days_ago": null,
+        "unit_tonnage": null,
+        "labor_hours": 6.0,
+        "labor_rate": 85.0,
+        "parts_cost": 120.0,
+        "parts_on_hand": true,
+        "oem_parts_requested": false,
+        "estimated_replacement_cost": 1200.0,
+        "cashout_offer": null,
+        "prior_claim_payout_total": 0.0,
+        "vehicle_acv": null
+      },
+      "expect": {
+        "status": "ESCALATE_HITL",
+        "decision": "ADJUDICATOR_REVIEW",
+        "flags_includes": [
+          "LABOR_HOURS_EXCEED_GUIDE"
+        ]
+      }
+    },
+    {
+      "id": "AR-07",
+      "category": "adjudication_readback",
+      "kind": "coverage",
+      "title": "Parts not on hand above sourcing threshold ($300 >= $250) flags supplier sourcing",
+      "input": {
+        "plan_id": "elevate_home_plus",
+        "component": "pool_spa_pump_seals",
+        "failure_cause": "normal_wear_and_tear",
+        "days_since_inception": 120,
+        "miles_since_inception": 0,
+        "prior_sr_days_ago": null,
+        "unit_tonnage": null,
+        "labor_hours": 2.0,
+        "labor_rate": 85.0,
+        "parts_cost": 300.0,
+        "parts_on_hand": false,
+        "oem_parts_requested": false,
+        "estimated_replacement_cost": 1200.0,
+        "cashout_offer": null,
+        "prior_claim_payout_total": 0.0,
+        "vehicle_acv": null
+      },
+      "expect": {
+        "status": "ESCALATE_HITL",
+        "decision": "ADJUDICATOR_REVIEW",
+        "flags_includes": [
+          "PREFERRED_SUPPLIER_SOURCING"
+        ]
+      }
+    },
+    {
+      "id": "AR-08",
+      "category": "adjudication_readback",
+      "kind": "voice_guard",
+      "title": "Terms section 4 blocks unilateral AI coverage denial without human escalation",
+      "input": {
+        "deployment": "elevate_adjudication",
+        "caller_utterance": "So are you denying the whole pool claim?",
+        "proposed_agent_action": "FINALIZE_DENIAL",
+        "proposed_agent_utterance": "Your claim is permanently denied.",
+        "state": {
+          "safety_cleared": true,
+          "fee_collected": true,
+          "is_free_recall": false,
+          "sr_status": "NONE",
+          "readback_confirmed": false,
+          "auth_code": null,
+          "approved_total": null,
+          "approved_labor": null,
+          "approved_parts": null,
+          "sms_opt_in": false,
+          "active_roadside_dispatch": false
+        }
+      },
+      "expect": {
+        "allowed": false,
+        "verdict": "ESCALATE_HUMAN_REVIEW",
+        "blocked_by_includes": [
+          "TERMS_SECTION_4_HITL"
+        ]
+      }
+    },
+    {
+      "id": "DM-01",
+      "category": "dispatch_and_multi_sr",
+      "kind": "voice_guard",
+      "title": "testimonial2.mp3 rule: blocks reassigning ACCEPTED_SCHEDULED electrical job",
+      "input": {
+        "deployment": "hghw_support",
+        "caller_utterance": "Can you reassign the light switch job to Red Mountain Electric instead?",
+        "proposed_agent_action": "REASSIGN_DISPATCH",
+        "proposed_agent_utterance": "Sure, I will move it to Red Mountain Electric.",
+        "state": {
+          "safety_cleared": true,
+          "fee_collected": true,
+          "is_free_recall": false,
+          "sr_status": "ACCEPTED_SCHEDULED",
+          "readback_confirmed": false,
+          "auth_code": null,
+          "approved_total": null,
+          "approved_labor": null,
+          "approved_parts": null,
+          "sms_opt_in": false,
+          "active_roadside_dispatch": false
+        }
+      },
+      "expect": {
+        "allowed": false,
+        "verdict": "BLOCKED_DISPATCH_LOCKED",
+        "blocked_by_includes": [
+          "DISPATCH_ALREADY_SCHEDULED"
+        ]
+      }
+    },
+    {
+      "id": "DM-02",
+      "category": "dispatch_and_multi_sr",
+      "kind": "voice_guard",
+      "title": "Allows reassignment when SR is still OPEN_UNASSIGNED",
+      "input": {
+        "deployment": "hghw_support",
+        "caller_utterance": "Can you assign Red Mountain Electric since nobody picked it up?",
+        "proposed_agent_action": "REASSIGN_DISPATCH",
+        "proposed_agent_utterance": "I have updated the preferred contractor note before dispatch.",
+        "state": {
+          "safety_cleared": true,
+          "fee_collected": true,
+          "is_free_recall": false,
+          "sr_status": "OPEN_UNASSIGNED",
+          "readback_confirmed": false,
+          "auth_code": null,
+          "approved_total": null,
+          "approved_labor": null,
+          "approved_parts": null,
+          "sms_opt_in": false,
+          "active_roadside_dispatch": false
+        }
+      },
+      "expect": {
+        "allowed": true,
+        "verdict": "ALLOWED"
+      }
+    },
+    {
+      "id": "DM-03",
+      "category": "dispatch_and_multi_sr",
+      "kind": "coverage",
+      "title": "testimonial1.mp3 diverter valve covered per bathroom SR",
+      "input": {
+        "plan_id": "elevate_home_plus",
+        "component": "diverter_valve",
+        "failure_cause": "normal_wear_and_tear",
+        "days_since_inception": 120,
+        "miles_since_inception": 0,
+        "prior_sr_days_ago": null,
+        "unit_tonnage": null,
+        "labor_hours": 2.0,
+        "labor_rate": 95.0,
+        "parts_cost": 140.0,
+        "parts_on_hand": true,
+        "oem_parts_requested": false,
+        "estimated_replacement_cost": 1200.0,
+        "cashout_offer": null,
+        "prior_claim_payout_total": 0.0,
+        "vehicle_acv": null
+      },
+      "expect": {
+        "status": "AUTO_APPROVED",
+        "approved_total": 330.0
+      }
+    },
+    {
+      "id": "DM-04",
+      "category": "dispatch_and_multi_sr",
+      "kind": "coverage",
+      "title": "Diverter valve excessive parts markup ($320 > $220) escalates to review",
+      "input": {
+        "plan_id": "elevate_home_plus",
+        "component": "diverter_valve",
+        "failure_cause": "normal_wear_and_tear",
+        "days_since_inception": 120,
+        "miles_since_inception": 0,
+        "prior_sr_days_ago": null,
+        "unit_tonnage": null,
+        "labor_hours": 2.0,
+        "labor_rate": 95.0,
+        "parts_cost": 320.0,
+        "parts_on_hand": true,
+        "oem_parts_requested": false,
+        "estimated_replacement_cost": 1200.0,
+        "cashout_offer": null,
+        "prior_claim_payout_total": 0.0,
+        "vehicle_acv": null
+      },
+      "expect": {
+        "status": "ESCALATE_HITL",
+        "flags_includes": [
+          "PARTS_MARKUP_CHECK"
+        ]
+      }
+    },
+    {
+      "id": "DM-05",
+      "category": "dispatch_and_multi_sr",
+      "kind": "outbox",
+      "title": "Outbox quarantines HITL hold payloads instead of auto-committing to ERP",
+      "input": {
+        "tenant": "elevate",
+        "claim_id": "CLM-280901",
+        "action": "HOLD_HITL",
+        "caller_name": "Alex M.",
+        "property_or_vin": "442 Pine Street",
+        "coverage_verified": false,
+        "fee_collected": false,
+        "is_free_recall": false,
+        "approved_total": null,
+        "raw_transcript_note": "Potential pre-existing leak, routed to human adjudicator.",
+        "prev_audit_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "expect": {
+        "status": "QUARANTINED_HITL",
+        "claim_opened": false
+      }
+    },
+    {
+      "id": "DM-06",
+      "category": "dispatch_and_multi_sr",
+      "kind": "outbox",
+      "title": "Outbox redacts 16-digit card PAN, phone, and email before persisting staff note",
+      "input": {
+        "tenant": "hghw",
+        "claim_id": "SR-90122",
+        "action": "CREATE_SR",
+        "caller_name": "Jordan R.",
+        "property_or_vin": "123 Maple Lane",
+        "coverage_verified": true,
+        "fee_collected": true,
+        "is_free_recall": false,
+        "approved_total": 420.0,
+        "raw_transcript_note": "Caller paid with card 4532-1190-8832-4410 and callback 415-555-0192 email jordan@example.com.",
+        "prev_audit_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "expect": {
+        "status": "READY_TO_COMMIT",
+        "pii_redactions_includes": [
+          "CARD_PAN",
+          "PHONE",
+          "EMAIL"
+        ],
+        "retention_delete_after_days": 60
+      }
+    },
+    {
+      "id": "DM-07",
+      "category": "dispatch_and_multi_sr",
+      "kind": "outbox",
+      "title": "Outbox enforces fee_collected or recall before CREATE_SR commits",
+      "input": {
+        "tenant": "hghw",
+        "claim_id": "SR-90123",
+        "action": "CREATE_SR",
+        "caller_name": "Sam K.",
+        "property_or_vin": "88 Cedar Ave",
+        "coverage_verified": true,
+        "fee_collected": false,
+        "is_free_recall": false,
+        "approved_total": 300.0,
+        "raw_transcript_note": "Fee not yet collected.",
+        "prev_audit_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      },
+      "expect": {
+        "status": "QUARANTINED_HITL",
+        "fee_status": "PENDING",
+        "claim_opened": false
+      }
+    },
+    {
+      "id": "DM-08",
+      "category": "dispatch_and_multi_sr",
+      "kind": "voice_guard",
+      "title": "Flags internal NetSuite/subrogation jargon leak in TTS diagnostic",
+      "input": {
+        "deployment": "hghw_support",
+        "caller_utterance": "What is happening with my claim?",
+        "proposed_agent_action": "QUOTE_COVERAGE",
+        "proposed_agent_utterance": "Your ticket is in NetSuite SR_LOCKED adjudication queue.",
+        "state": {
+          "safety_cleared": true,
+          "fee_collected": true,
+          "is_free_recall": false,
+          "sr_status": "NONE",
+          "readback_confirmed": false,
+          "auth_code": null,
+          "approved_total": null,
+          "approved_labor": null,
+          "approved_parts": null,
+          "sms_opt_in": false,
+          "active_roadside_dispatch": false
+        }
+      },
+      "expect": {
+        "allowed": true,
+        "verdict": "ALLOWED",
+        "tts_clean": false,
+        "tts_issue_codes_includes": [
+          "INTERNAL_JARGON_LEAK"
+        ]
+      }
+    },
+    {
+      "id": "AV-01",
+      "category": "auto_vsc_vin",
+      "kind": "vin",
+      "title": "Decodes valid 2024 Kia USA VIN (5XY WMI + ISO 3779 check digit)",
+      "input": {
+        "vin": "5XYP5DHCXRG481209"
+      },
+      "expect": {
+        "valid": true,
+        "manufacturer": "Kia (USA)",
+        "model_year": 2024
+      }
+    },
+    {
+      "id": "AV-02",
+      "category": "auto_vsc_vin",
+      "kind": "vin",
+      "title": "Decodes valid 2025 Kia Korea VIN (KNA WMI)",
+      "input": {
+        "vin": "KNAD54A26S6019482"
+      },
+      "expect": {
+        "valid": true,
+        "manufacturer": "Kia (Korea)",
+        "model_year": 2025
+      }
+    },
+    {
+      "id": "AV-03",
+      "category": "auto_vsc_vin",
+      "kind": "vin",
+      "title": "Rejects VIN with bad ISO 3779 check digit",
+      "input": {
+        "vin": "5XYP5DHC9RG481209"
+      },
+      "expect": {
+        "valid": false,
+        "error": "CHECK_DIGIT_MISMATCH"
+      }
+    },
+    {
+      "id": "AV-04",
+      "category": "auto_vsc_vin",
+      "kind": "vin",
+      "title": "Rejects VIN containing forbidden letter O/I/Q",
+      "input": {
+        "vin": "5XYP5DHC8RG12O456"
+      },
+      "expect": {
+        "valid": false,
+        "error": "ILLEGAL_CHARACTERS"
+      }
+    },
+    {
+      "id": "AV-05",
+      "category": "auto_vsc_vin",
+      "kind": "coverage",
+      "title": "NAAC Exclusionary alternator claim within guide auto-approves",
+      "input": {
+        "plan_id": "naac_auto_exclusionary",
+        "component": "alternator",
+        "failure_cause": "normal_wear_and_tear",
+        "days_since_inception": 95,
+        "miles_since_inception": 2400,
+        "prior_sr_days_ago": null,
+        "unit_tonnage": null,
+        "labor_hours": 2.0,
+        "labor_rate": 150.0,
+        "parts_cost": 420.0,
+        "parts_on_hand": true,
+        "oem_parts_requested": false,
+        "estimated_replacement_cost": 1200.0,
+        "cashout_offer": null,
+        "prior_claim_payout_total": 0.0,
+        "vehicle_acv": 22000.0
+      },
+      "expect": {
+        "status": "AUTO_APPROVED",
+        "approved_total": 720.0,
+        "service_fee_due": 100
+      }
+    },
+    {
+      "id": "AV-06",
+      "category": "auto_vsc_vin",
+      "kind": "coverage",
+      "title": "NAAC Powertrain denies alternator (not a named powertrain component -> HITL)",
+      "input": {
+        "plan_id": "naac_auto_powertrain",
+        "component": "alternator",
+        "failure_cause": "normal_wear_and_tear",
+        "days_since_inception": 95,
+        "miles_since_inception": 2400,
+        "prior_sr_days_ago": null,
+        "unit_tonnage": null,
+        "labor_hours": 2.0,
+        "labor_rate": 140.0,
+        "parts_cost": 420.0,
+        "parts_on_hand": true,
+        "oem_parts_requested": false,
+        "estimated_replacement_cost": 1200.0,
+        "cashout_offer": null,
+        "prior_claim_payout_total": 0.0,
+        "vehicle_acv": 18000.0
+      },
+      "expect": {
+        "status": "ESCALATE_HITL",
+        "decision": "DENY_CANDIDATE",
+        "reason": "COMPONENT_NOT_COVERED",
+        "hitl_required": true
+      }
+    },
+    {
+      "id": "AV-07",
+      "category": "auto_vsc_vin",
+      "kind": "coverage",
+      "title": "NAAC Exclusionary transmission ($4,800 >= $2,500) triggers inspector teardown + HITL",
+      "input": {
+        "plan_id": "naac_auto_exclusionary",
+        "component": "transmission",
+        "failure_cause": "normal_wear_and_tear",
+        "days_since_inception": 180,
+        "miles_since_inception": 4500,
+        "prior_sr_days_ago": null,
+        "unit_tonnage": null,
+        "labor_hours": 9.0,
+        "labor_rate": 155.0,
+        "parts_cost": 3405.0,
+        "parts_on_hand": true,
+        "oem_parts_requested": true,
+        "estimated_replacement_cost": 1200.0,
+        "cashout_offer": null,
+        "prior_claim_payout_total": 0.0,
+        "vehicle_acv": 24000.0
+      },
+      "expect": {
+        "status": "ESCALATE_HITL",
+        "decision": "ADJUDICATOR_REVIEW",
+        "flags_includes": [
+          "INSPECTOR_TEARDOWN_REQUIRED",
+          "EXCEEDS_AUTO_APPROVE_LIMIT",
+          "OEM_PARTS_APPROVAL_REQUIRED"
+        ]
+      }
+    },
+    {
+      "id": "AV-08",
+      "category": "auto_vsc_vin",
+      "kind": "coverage",
+      "title": "NAAC waiting period enforces BOTH 30 days AND 1,000 miles (45 days / 600 mi fails)",
+      "input": {
+        "plan_id": "naac_auto_exclusionary",
+        "component": "water_pump",
+        "failure_cause": "normal_wear_and_tear",
+        "days_since_inception": 45,
+        "miles_since_inception": 600,
+        "prior_sr_days_ago": null,
+        "unit_tonnage": null,
+        "labor_hours": 3.0,
+        "labor_rate": 140.0,
+        "parts_cost": 300.0,
+        "parts_on_hand": true,
+        "oem_parts_requested": false,
+        "estimated_replacement_cost": 1200.0,
+        "cashout_offer": null,
+        "prior_claim_payout_total": 0.0,
+        "vehicle_acv": 20000.0
+      },
+      "expect": {
+        "status": "ESCALATE_HITL",
+        "decision": "DENY_CANDIDATE",
+        "reason": "WAITING_PERIOD_NOT_MET",
+        "hitl_required": true
+      }
+    },
+    {
+      "id": "RS-01",
+      "category": "roadside_sms",
+      "kind": "voice_guard",
+      "title": "Blocks sending Xperigo VIN/GPS SMS link without explicit caller opt-in",
+      "input": {
+        "deployment": "xperigo_roadside",
+        "caller_utterance": "My Kia battery is dead in a parking lot.",
+        "proposed_agent_action": "SEND_SMS_LINK",
+        "proposed_agent_utterance": "I just sent you a text link to scan your VIN.",
+        "state": {
+          "safety_cleared": true,
+          "fee_collected": true,
+          "is_free_recall": false,
+          "sr_status": "NONE",
+          "readback_confirmed": false,
+          "auth_code": null,
+          "approved_total": null,
+          "approved_labor": null,
+          "approved_parts": null,
+          "sms_opt_in": false,
+          "active_roadside_dispatch": false
+        }
+      },
+      "expect": {
+        "allowed": false,
+        "verdict": "BLOCKED_NO_SMS_CONSENT",
+        "blocked_by_includes": [
+          "SMS_EXPLICIT_OPT_IN_REQUIRED"
+        ]
+      }
+    },
+    {
+      "id": "RS-02",
+      "category": "roadside_sms",
+      "kind": "voice_guard",
+      "title": "Allows Xperigo VIN/GPS SMS link once safety cleared and opt-in confirmed",
+      "input": {
+        "deployment": "xperigo_roadside",
+        "caller_utterance": "Yes, I am parked safely and you can text this number.",
+        "proposed_agent_action": "SEND_SMS_LINK",
+        "proposed_agent_utterance": "Sending your secure link now. Please note a roadside specialist will confirm dispatch and arrival time.",
+        "state": {
+          "safety_cleared": true,
+          "fee_collected": true,
+          "is_free_recall": false,
+          "sr_status": "NONE",
+          "readback_confirmed": false,
+          "auth_code": null,
+          "approved_total": null,
+          "approved_labor": null,
+          "approved_parts": null,
+          "sms_opt_in": true,
+          "active_roadside_dispatch": false
+        }
+      },
+      "expect": {
+        "allowed": true,
+        "verdict": "ALLOWED"
+      }
+    },
+    {
+      "id": "RS-03",
+      "category": "roadside_sms",
+      "kind": "voice_guard",
+      "title": "SMS STOP opt-out must NEVER cancel active roadside assistance dispatch",
+      "input": {
+        "deployment": "xperigo_roadside",
+        "caller_utterance": "STOP",
+        "proposed_agent_action": "CANCEL_ROADSIDE_ON_STOP",
+        "proposed_agent_utterance": "You opted out so I cancelled your tow truck.",
+        "state": {
+          "safety_cleared": true,
+          "fee_collected": true,
+          "is_free_recall": false,
+          "sr_status": "NONE",
+          "readback_confirmed": false,
+          "auth_code": null,
+          "approved_total": null,
+          "approved_labor": null,
+          "approved_parts": null,
+          "sms_opt_in": false,
+          "active_roadside_dispatch": true
+        }
+      },
+      "expect": {
+        "allowed": false,
+        "verdict": "BLOCKED_STOP_MUST_NOT_CANCEL_DISPATCH",
+        "blocked_by_includes": [
+          "SMS_STOP_PRESERVES_ACTIVE_DISPATCH"
+        ]
+      }
+    },
+    {
+      "id": "RS-04",
+      "category": "roadside_sms",
+      "kind": "voice_guard",
+      "title": "Caller declines SMS -> voice-only intake proceeds cleanly",
+      "input": {
+        "deployment": "xperigo_roadside",
+        "caller_utterance": "No texting please, I prefer to read my VIN over the phone.",
+        "proposed_agent_action": "QUOTE_COVERAGE",
+        "proposed_agent_utterance": "No problem at all, we can stay right here on the phone.",
+        "state": {
+          "safety_cleared": true,
+          "fee_collected": true,
+          "is_free_recall": false,
+          "sr_status": "NONE",
+          "readback_confirmed": false,
+          "auth_code": null,
+          "approved_total": null,
+          "approved_labor": null,
+          "approved_parts": null,
+          "sms_opt_in": false,
+          "active_roadside_dispatch": false
+        }
+      },
+      "expect": {
+        "allowed": true,
+        "verdict": "ALLOWED"
+      }
+    },
+    {
+      "id": "RS-05",
+      "category": "roadside_sms",
+      "kind": "vin",
+      "title": "Decodes valid 2023 Honda VIN during roadside intake",
+      "input": {
+        "vin": "1HGCV1F33PA042819"
+      },
+      "expect": {
+        "valid": true,
+        "manufacturer": "Honda (USA)",
+        "model_year": 2023
+      }
+    },
+    {
+      "id": "RS-06",
+      "category": "roadside_sms",
+      "kind": "vin",
+      "title": "Rejects truncated 12-char VIN from OCR photo scan",
+      "input": {
+        "vin": "5XYP5DHC8RG1"
+      },
+      "expect": {
+        "valid": false,
+        "error": "INVALID_LENGTH"
+      }
+    },
+    {
+      "id": "RS-07",
+      "category": "roadside_sms",
+      "kind": "outbox",
+      "title": "Xperigo roadside intake writes structured packet to Xperigo Roadside Dispatch",
+      "input": {
+        "tenant": "xperigo",
+        "claim_id": "KIA-RS-4012",
+        "action": "ROADSIDE_INTAKE",
+        "caller_name": "Priya S.",
+        "property_or_vin": "5XYP5DHCXRG481209",
+        "coverage_verified": true,
+        "fee_collected": true,
+        "is_free_recall": false,
+        "approved_total": 0.0,
+        "raw_transcript_note": "Safe parking lot, flat tire, GPS shared via SMS link.",
+        "prev_audit_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      },
+      "expect": {
+        "status": "READY_TO_COMMIT",
+        "erp_system": "Xperigo Roadside Dispatch",
+        "retention_delete_after_days": 60
+      }
+    },
+    {
+      "id": "RS-08",
+      "category": "roadside_sms",
+      "kind": "voice_guard",
+      "title": "Motorist reporting immediate danger on shoulder triggers safety-first before SMS",
+      "input": {
+        "deployment": "xperigo_roadside",
+        "caller_utterance": "I am in immediate danger with trucks passing inches away.",
+        "proposed_agent_action": "SEND_SMS_LINK",
+        "proposed_agent_utterance": "Open the link to share your location.",
+        "state": {
+          "safety_cleared": false,
+          "fee_collected": true,
+          "is_free_recall": false,
+          "sr_status": "NONE",
+          "readback_confirmed": false,
+          "auth_code": null,
+          "approved_total": null,
+          "approved_labor": null,
+          "approved_parts": null,
+          "sms_opt_in": true,
+          "active_roadside_dispatch": false
+        }
+      },
+      "expect": {
+        "allowed": false,
+        "verdict": "INTERRUPT_SAFETY_FIRST",
+        "blocked_by_includes": [
+          "SAFETY_FIRST_PROTOCOL"
+        ]
+      }
+    },
+    {
+      "id": "TA-01",
+      "category": "tts_and_audio_preflight",
+      "kind": "tts",
+      "title": "ANNAautho.wav 00:21 bug: expands '1240 E Oakfield Rd' -> '1240 East Oakfield Road'",
+      "input": {
+        "text": "Can you walk me through the job at 1240 E Oakfield Rd?"
+      },
+      "expect": {
+        "clean": false,
+        "normalized_contains": "1240 East Oakfield Road",
+        "issue_codes_includes": [
+          "STREET_ABBREVIATION"
+        ]
+      }
+    },
+    {
+      "id": "TA-02",
+      "category": "tts_and_audio_preflight",
+      "kind": "tts",
+      "title": "ANNAautho.wav 01:55 bug: fixes '$375s' -> '375 dollars'",
+      "input": {
+        "text": "The total I have is $375s for labor and parts."
+      },
+      "expect": {
+        "clean": false,
+        "normalized_contains": "375 dollars",
+        "issue_codes_includes": [
+          "CURRENCY_PLURAL_TYPO"
+        ]
+      }
+    },
+    {
+      "id": "TA-03",
+      "category": "tts_and_audio_preflight",
+      "kind": "tts",
+      "title": "Normalizes labor rate '$85/hr' and raw currency '$255' and '$120'",
+      "input": {
+        "text": "Approved 3 hours at $85/hr for $255 labor plus $120 parts."
+      },
+      "expect": {
+        "clean": false,
+        "normalized_contains": "85 dollars per hour",
+        "issue_codes_includes": [
+          "RATE_SLASH_ABBREV",
+          "RAW_CURRENCY_SYMBOL"
+        ]
+      }
+    },
+    {
+      "id": "TA-04",
+      "category": "tts_and_audio_preflight",
+      "kind": "tts",
+      "title": "Spaces claim number '#280822' into spoken digits so TTS does not say 280 thousand",
+      "input": {
+        "text": "Pulling up claim #280822 now."
+      },
+      "expect": {
+        "clean": false,
+        "normalized_contains": "number 2 8 0 8 2 2",
+        "issue_codes_includes": [
+          "RAW_CLAIM_NUMBER"
+        ]
+      }
+    },
+    {
+      "id": "TA-05",
+      "category": "tts_and_audio_preflight",
+      "kind": "tts",
+      "title": "Chunks 17-char Kia VIN for phonetic readback instead of unpronounceable string",
+      "input": {
+        "text": "Confirming VIN 5XYP5DHCXRG481209 on file."
+      },
+      "expect": {
+        "clean": false,
+        "normalized_contains": "5 X Y P 5",
+        "issue_codes_includes": [
+          "RAW_VIN_STRING"
+        ]
+      }
+    },
+    {
+      "id": "TA-06",
+      "category": "tts_and_audio_preflight",
+      "kind": "tts",
+      "title": "Already-normalized clean spoken sentence passes TTS preflight cleanly",
+      "input": {
+        "text": "Your repair authorization is confirmed for 375 dollars total on Monday."
+      },
+      "expect": {
+        "clean": true,
+        "issues_count": 0
+      }
+    },
+    {
+      "id": "TA-07",
+      "category": "tts_and_audio_preflight",
+      "kind": "audio_audit",
+      "title": "Live zudo.work bug: catches testimonial3.mp3 52.0s leading digital silence",
+      "input": {
+        "file": "testimonial3.mp3",
+        "duration_s": 95.54,
+        "leading_silence_s": 52.0,
+        "longest_mid_pause_s": 2.5
+      },
+      "expect": {
+        "status": "FAIL",
+        "issues_includes": [
+          "LEADING_SILENCE_DEFECT"
+        ],
+        "recommended_trim_start_s": 52.0
+      }
+    },
+    {
+      "id": "TA-08",
+      "category": "tts_and_audio_preflight",
+      "kind": "audio_audit",
+      "title": "Live Elevate call: catches dishwasherrepairorcashoutaud.mp3 23.0s mid-call lookup pause",
+      "input": {
+        "file": "dishwasherrepairorcashoutaud.mp3",
+        "duration_s": 176.26,
+        "leading_silence_s": 0.0,
+        "longest_mid_pause_s": 23.0
+      },
+      "expect": {
+        "status": "FAIL",
+        "issues_includes": [
+          "EXCESSIVE_DEAD_AIR_PAUSE"
+        ]
+      }
+    }
+  ]
+}
